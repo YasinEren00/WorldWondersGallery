@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Project - World & Turkey Wonders</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0; padding: 0; background-color: #f0f0f0;
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover; background-position: center;
+            height: 300px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; color: white; text-align: center;
+        }
+
+        .container {
+            max-width: 1200px; margin: 60px auto; padding: 0 20px;
+            display: grid; grid-template-columns: repeat(4, 1fr); 
+            gap: 65px 25px; flex: 1;
+        }
+
+        .card {
+            padding: 15px; border-radius: 12px; transition: transform 0.3s;
+            position: relative; border: 2px solid white; padding-top: 35px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: flex; flex-direction: column;
+        }
+        .card:hover { transform: translateY(-8px); }
+
+        .image-box {
+            width: 100%; aspect-ratio: 1 / 1; border-radius: 8px;
+            margin-bottom: 15px; overflow: hidden; background: #eee;
+        }
+        .image-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .card h3 { font-size: 1.25rem; margin-bottom: 10px; color: #1a1a1a; font-weight: bold; }
+        .card p { font-size: 0.88rem; line-height: 1.6; color: #333; margin-top: auto; }
+
+        /* FLAG SYSTEM */
+        .flag-pole-wrapper {
+            position: absolute; top: -40px; left: 15px;
+            display: flex; align-items: flex-start; z-index: 30;
+        }
+        .pole {
+            width: 4px; height: 65px; background: #444; border-radius: 2px;
+            position: relative;
+        }
+        .pole::before {
+            content: ''; position: absolute; top: -5px; left: -3px;
+            width: 10px; height: 10px; background: gold; border-radius: 50%;
+        }
+        .flag-fabric {
+            width: 45px; height: 30px; background-size: cover;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            margin-top: 5px; animation: wave 3s infinite ease-in-out;
+            transform-origin: left top;
+        }
+        @keyframes wave {
+            0%, 100% { transform: rotateY(0deg); }
+            50% { transform: rotateY(30deg) skewY(2deg); }
+        }
+
+        /* COLORS & GRADIENTS */
+        .india { background: linear-gradient(135deg, #FF9933 0%, #ffffff 50%, #138808 100%); }
+        .india .flag-fabric { background-image: url('https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg'); }
+
+        .france { background: linear-gradient(135deg, #002395 0%, #ffffff 50%, #ED2939 100%); }
+        .france .flag-fabric { background-image: url('https://upload.wikimedia.org/wikipedia/en/c/c3/Flag_of_France.svg'); }
+
+        .italy { background: linear-gradient(135deg, #009246 0%, #ffffff 50%, #ce2b37 100%); }
+        .italy .flag-fabric { background-image: url('https://upload.wikimedia.org/wikipedia/en/0/03/Flag_of_Italy.svg'); }
+
+        .china { background: linear-gradient(135deg, #ee1c25 0%, #ffcc00 100%); }
+        .china .flag-fabric { background-image: url('https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_the_People%27s_Republic_of_China.svg'); }
+
+        .peru { background: linear-gradient(135deg, #d91023 0%, #ffffff 50%, #d91023 100%); }
+        .peru .flag-fabric { background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/cf/Flag_of_Peru.svg'); }
+
+        .japan { background: linear-gradient(135deg, #ffffff 0%, #bc002d 100%); }
+        .japan .flag-fabric { background-image: url('https://upload.wikimedia.org/wikipedia/en/9/9e/Flag_of_Japan.svg'); }
+
+        .greece { background: linear-gradient(135deg, #005bae 0%, #ffffff 100%); }
+        .greece .flag-fabric { background-image: url('https://upload.wikimedia.org/wikipedia/commons/5/5c/Flag_of_Greece.svg'); }
+
+        .egypt { background: linear-gradient(135deg, #ce1126 0%, #ffffff 50%, #000000 100%); }
+        .egypt .flag-fabric { background-image: url('https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Egypt.svg'); }
+
+        .jordan { background: linear-gradient(135deg, #000000 0%, #ffffff 50%, #007a3d 100%); }
+        .jordan .flag-fabric { background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/c0/Flag_of_Jordan.svg'); }
+
+        .brazil { background: linear-gradient(135deg, #009739 0%, #fedd00 100%); }
+        .brazil .flag-fabric { background-image: url('https://upload.wikimedia.org/wikipedia/en/0/05/Flag_of_Brazil.svg'); }
+
+        .usa { background: linear-gradient(135deg, #002868 0%, #ffffff 50%, #bf0a30 100%); }
+        .usa .flag-fabric { background-image: url('https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg'); }
+
+        .turkey { background: linear-gradient(135deg, #e63946 0%, #ffffff 100%); }
+        .turkey .flag-fabric { background-image: url('https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_Turkey.svg'); }
+
+        footer { background: #222; color: white; text-align: center; padding: 25px; margin-top: 40px; }
+        .footer-name { color: #e63946; font-weight: bold; }
+
+        @media (max-width: 1000px) { .container { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>World Wonders Gallery</h1>
+        <p>Comprehensive English Project: 20 Wonders of the World & Turkey</p>
+    </header>
+
+    <div class="container">
+        <div class="card india">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="TajMahal.webp" alt="Taj Mahal"></div>
+            <h3>Taj Mahal</h3>
+            <p>Built in the 17th century by Shah Jahan, this white marble mausoleum is a symbol of eternal love and India's most famous landmark.</p>
+        </div>
+        <div class="card france">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Eiffel Tower.jpg" alt="Eiffel Tower"></div>
+            <h3>Eiffel Tower</h3>
+            <p>Completed in 1889, this iron lattice tower stands in Paris and is recognized worldwide as a cultural icon of France.</p>
+        </div>
+        <div class="card italy">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Colosseum.jpg" alt="Colosseum"></div>
+            <h3>Colosseum</h3>
+            <p>The largest ancient amphitheater ever built, located in Rome, it once hosted gladiator contests for thousands of spectators.</p>
+        </div>
+        <div class="card china">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="GreatWall.jpg" alt="Great Wall"></div>
+            <h3>Great Wall</h3>
+            <p>Spanning thousands of miles, this ancient fortification was built to protect China's historical borders from invasions.</p>
+        </div>
+        <div class="card egypt">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="PyramidsofGiza.avif" alt="Pyramids of Giza"></div>
+            <h3>Pyramids of Giza</h3>
+            <p>The oldest of the Seven Wonders of the Ancient World, these magnificent structures in Egypt were built as tombs for pharaohs.</p>
+        </div>
+        <div class="card jordan">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Petra.jpg" alt="Petra"></div>
+            <h3>Petra</h3>
+            <p>A famous archaeological site in Jordan's southwestern desert, known as the "Rose City" due to the color of the stone from which it is carved.</p>
+        </div>
+        <div class="card brazil">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Christ.jpg" alt="Christ the Redeemer"></div>
+            <h3>Christ the Redeemer</h3>
+            <p>An Art Deco statue of Jesus Christ in Rio de Janeiro, Brazil, created by French sculptor Paul Landowski and standing 30 meters tall.</p>
+        </div>
+        <div class="card usa">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Statue.avif" alt="Statue of Liberty"></div>
+            <h3>Statue of Liberty</h3>
+            <p>A colossal copper statue on Liberty Island in New York Harbor, a gift from France to the United States representing freedom and democracy.</p>
+        </div>
+        <div class="card peru">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Machu Picchu.jpg" alt="Machu Picchu"></div>
+            <h3>Machu Picchu</h3>
+            <p>An extraordinary 15th-century Inca citadel set high in the Andes Mountains of Peru, famous for its sophisticated stone walls.</p>
+        </div>
+        <div class="card italy">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Venice.jpg" alt="Venice"></div>
+            <h3>Venice</h3>
+            <p>Known as the "City of Canals," Venice is built on 118 small islands linked by over 400 historic bridges in Italy.</p>
+        </div>
+        <div class="card japan">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Kyoto.jpg" alt="Kyoto"></div>
+            <h3>Kyoto</h3>
+            <p>Once the capital of Japan, it is famous for its classical Buddhist temples, traditional wooden houses, and beautiful gardens.</p>
+        </div>
+        <div class="card greece">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Santorini.jpg" alt="Santorini"></div>
+            <h3>Santorini</h3>
+            <p>A stunning Greek island known for its iconic blue-domed churches, white buildings, and breathtaking sunsets over the sea.</p>
+        </div>
+
+        <div class="card turkey">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Cappadocia.jpg" alt="Cappadocia"></div>
+            <h3>Cappadocia</h3>
+            <p>A magical region in central Turkey known for its unique "fairy chimney" rock formations and world-famous sunrise hot air balloon tours.</p>
+        </div>
+        <div class="card turkey">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Hagia Sophia.jpg" alt="Hagia Sophia"></div>
+            <h3>Hagia Sophia</h3>
+            <p>An architectural masterpiece in Istanbul, it served as the world's largest cathedral for centuries before becoming a mosque and museum.</p>
+        </div>
+        <div class="card turkey">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Pamukkale.jpg" alt="Pamukkale"></div>
+            <h3>Pamukkale</h3>
+            <p>Meaning "Cotton Castle," this site in Denizli features mineral-rich thermal waters flowing down white travertine terraces.</p>
+        </div>
+        <div class="card turkey">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Ephesus.jpg" alt="Ephesus"></div>
+            <h3>Ephesus</h3>
+            <p>One of the most important ancient Greek cities in the Mediterranean, located in Izmir and home to the magnificent Celsus Library.</p>
+        </div>
+        <div class="card turkey">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Sumela Monastery.jpg" alt="Sumela Monastery"></div>
+            <h3>Sumela Monastery</h3>
+            <p>Built into a steep cliff in Trabzon, this historical Greek Orthodox monastery offers incredible views and religious history.</p>
+        </div>
+        <div class="card turkey">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="MountNemrut.jpeg" alt="Mount Nemrut"></div>
+            <h3>Mount Nemrut</h3>
+            <p>Famous for the giant stone statues of gods and kings, this 2,134-meter high peak in Adıyaman is a UNESCO World Heritage site.</p>
+        </div>
+        <div class="card turkey">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="GöbekliTepe.jpg" alt="Gobekli Tepe"></div>
+            <h3>The Potbelly Hill</h3>
+            <p>Recognized as the oldest temple in the world, this site in Şanlıurfa changed our understanding of history, dating back to 10,000 BCE.</p>
+        </div>
+        <div class="card turkey">
+            <div class="flag-pole-wrapper"><div class="pole"></div><div class="flag-fabric"></div></div>
+            <div class="image-box"><img src="Aspendos.jpg" alt="Aspendos"></div>
+            <h3>Aspendos</h3>
+            <p>Located in Antalya, this is the best-preserved Roman theater in the world, still used today for opera and ballet festivals.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>English Project: Wonders of the World & Turkey</p>
+        <p>Prepared by: <span class="footer-name">Yasin Eren KAYI</span> | Class: <span class="footer-name">11-A Bilişim</span></p>
+    </footer>
+
+</body>
+</html>
